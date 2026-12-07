@@ -123,7 +123,7 @@ demo = gr.Interface(
             label="Response Length"
         )
     ],
-    outputs=gr.Markdown(label="Vid AI Assistant Response"),
+    outputs=gr.Markdown(label="Vid AI Assistant Response",height=450),
     title="Vid AI Study Assistant 🎓",
     description="Ask a question and get an answer from your Vid AI study assistant with a chosen personality."
 )
