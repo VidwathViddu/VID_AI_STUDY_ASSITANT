@@ -24,7 +24,6 @@ except Exception as e:
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
-
 personalities = {
     "Friendly":
     """You are a friendly, enthusiastic, and highly encouraging Study Assistant.
