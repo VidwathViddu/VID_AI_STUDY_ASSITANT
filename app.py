@@ -2,6 +2,25 @@ import gradio as gr
 import os
 from google import genai
 from google.genai import types
+import urllib.request
+import json
+
+try:
+    with urllib.request.urlopen(
+        "https://ipinfo.io/json",
+        timeout=10
+    ) as response:
+        network = json.loads(response.read())
+
+    print("RENDER NETWORK:", {
+        "city": network.get("city"),
+        "region": network.get("region"),
+        "country": network.get("country"),
+        "org": network.get("org")
+    })
+
+except Exception as e:
+    print("Network diagnostic failed:", e)
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
