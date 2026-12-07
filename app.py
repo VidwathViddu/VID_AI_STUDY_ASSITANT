@@ -5,6 +5,7 @@ from google.genai import types
 import urllib.request
 import json
 
+
 try:
     with urllib.request.urlopen(
         "https://ipinfo.io/json",
@@ -13,16 +14,16 @@ try:
         network = json.loads(response.read())
 
     print("RENDER NETWORK:", {
-    "city": network.get("city"),
-    "region": network.get("region"),
-    "country": network.get("country"),
-    "org": network.get("org")
-}, flush=True)
-    })
-    print("Network diagnostic failed:", e, flush=True)
+        "city": network.get("city"),
+        "region": network.get("region"),
+        "country": network.get("country"),
+        "org": network.get("org")
+    }, flush=True)
+
+    print("DIAGNOSTIC COMPLETED", flush=True)
 
 except Exception as e:
-    print("Network diagnostic failed:", e)
+    print("Network diagnostic failed:", e, flush=True)
 
 client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
 
