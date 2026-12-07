@@ -13,11 +13,13 @@ try:
         network = json.loads(response.read())
 
     print("RENDER NETWORK:", {
-        "city": network.get("city"),
-        "region": network.get("region"),
-        "country": network.get("country"),
-        "org": network.get("org")
+    "city": network.get("city"),
+    "region": network.get("region"),
+    "country": network.get("country"),
+    "org": network.get("org")
+}, flush=True)
     })
+    print("Network diagnostic failed:", e, flush=True)
 
 except Exception as e:
     print("Network diagnostic failed:", e)
